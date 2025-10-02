@@ -1,0 +1,111 @@
+\documentclass[12pt,french]{report}
+
+% Encodage et langue
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[frenchb]{babel}
+
+% Police Times New Roman
+\usepackage{newtxtext,newtxmath} % Times + math
+
+% Géométrie des pages : marges par défaut 2cm
+\usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
+
+% Interligne
+\usepackage{setspace}
+\setstretch{1.15} % interligne 1.15
+
+% Pagination et en-tête
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark} % titre section en haut à gauche
+\fancyhead[R]{\includegraphics[scale=0.06]{images/Logo_ESPRIT_Ariana.jpg}}
+\fancyfoot[R]{\thepage} % numéro de page en bas à droite
+\renewcommand{\headrulewidth}{1pt}
+
+% Titres (chapters, sections, subsections)
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\bfseries\Huge} % titre chapitre 24pt pour doc
+  {\chaptername\ \thechapter}{20pt}{\Huge}
+\titleformat{\section}
+  {\bfseries\Large}{\thesection}{0.20cm}{}
+\titleformat{\subsection}
+  {\bfseries\large}{\thesubsection}{0.20cm}{}
+\titleformat{\subsubsection}
+  {\bfseries\normalsize}{\thesubsubsection}{0.20cm}{}
+
+% Retrait paragraphe
+\setlength{\parindent}{0.50cm}
+\setlength{\parskip}{0pt} % pas d'espaces supplémentaires entre les paragraphes
+
+% Justification
+\usepackage{ragged2e}
+\justifying
+
+% Légendes et numérotation
+\usepackage[tableposition=top]{caption}
+\renewcommand{\figurename}{\textbf{Figure}}
+\renewcommand{\tablename}{\textbf{Tableau}}
+
+% Bibliographie
+\usepackage{url}
+\usepackage[sort=use]{glossaries}
+\makeglossaries
+
+% Packages graphiques
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{float}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+
+% Citations
+\usepackage{csquotes}
+
+% Lettrine pour début de paragraphe optionnel
+\usepackage{lettrine}
+
+% Hyperliens
+\usepackage[colorlinks,linkcolor=black,urlcolor=blue]{hyperref}
+
+% Packages math et diagrammes
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+
+% Contenu du document
+\begin{document}
+
+% Pagination en chiffres romains pour front matter
+\pagenumbering{roman}
+
+\input{dedicaces}
+
+\tableofcontents
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des figures}
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\printglossaries
+
+\clearpage
+\pagenumbering{arabic} % Pagination principale en chiffres arabes
+
+\input{remerciements}
+\input{introduction}
+\input{chapitre1}
+\input{chapitre2}
+\input{chapitre3}
+\input{chapitre4}
+\input{chapitre5}
+\input{conclusion}
+\input{perspectives}
+
+% Bibliographie
+\nocite{*}
+\bibliographystyle{unsrt}
+\bibliography{bibliography}
+
+\end{document}

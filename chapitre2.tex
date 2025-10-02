@@ -1,0 +1,828 @@
+
+
+\chapter{Planification du projet}{\fontfamily{lmss}\selectfont}
+Nous consacrons ce deuxième chapitre à la phase de spécification et d’analyse des besoins.
+\section{Les besoins fonctionnels}
+
+Tous les services que le système anticipe sont définis par les besoins fonctionnels.  
+Nous passons en revue les différentes exigences fonctionnelles de notre système dans les paragraphes qui suivent.  
+\subsection{Gestion des utilisateurs}
+
+  \begin{itemize}
+    \item Inscription des utilisateurs
+    \item Connexion
+    \item Envoi mail pour activation
+   
+    
+  \end{itemize}
+
+\noindent Après avoir présenté les fonctionnalités relatives à la gestion des utilisateurs, nous abordons maintenant celles concernant le modérateur.
+
+\subsection{Gestion des comptes clients, livreurs et restaurants }
+\begin{itemize}
+     \item Activer, suspendre les comptes clients, livreurs et restaurants
+     \item Supervision des livreurs
+\end{itemize}
+
+\subsection{Gestion des zones et shifts}
+\begin{itemize}
+    \item Ajouter une nouvelle zone de livraison.
+    \item Modifier ou supprimer une zone existante.
+    \item Affecter manuellement un livreur ou un restaurant à une zone si nécessaire.
+    \item Accepter ou rejeter un shift proposé.
+\end{itemize}
+
+\subsection{Gestion des restaurants}
+\begin{itemize}
+ 
+    \item Consulter tous les produits des restaurants.
+    \item Valider et approver les restaurants.
+    \item Consulter détails de performance des restaurants.
+    \item Consulter promotions des restaurants.
+\end{itemize}
+\subsection{Gestion des promotions}
+\begin{itemize}
+  \item Ajouter une promotion locale afin d'attirer plus de clients.
+  \item Modifier une promotion existante afin de l'adapter à l'offre.
+  \item Supprimer une promotion afin de gérer les campagnes.
+  \item Consulter et configurer les promotions.
+\end{itemize}
+
+\subsection{Gestion des réclamations}
+\begin{itemize}
+  \item Traiter les réclamations clients.
+  \item Recevoir une notification push lors de la création d'une réclamation.
+  \item Traiter automatiquement une réclamation via un modèle d'IA lors de sa création.
+  \item Consulter et répondre aux réclamations avec des détails enrichis par l'IA.
+\end{itemize}
+\subsection{Intégration d'une boite mail }
+\begin{itemize}
+  \item Recevoir et consulter tous les e-mails entrants via l'intégration Gmail.
+   \item Supprimer un ou plusieurs emails.
+  \item Envoyer un e-mail (réponse ou nouveau message).
+\end{itemize}
+\subsection{Aide et guide in-app}
+\begin{itemize}
+  \item Accéder au guide in-app depuis le tableau de bord principal.
+  \item Consulter des tutoriels pas-à-pas pour les fonctionnalités clés (ex. : gestion des réclamations, promotions).
+  \item Recevoir des info-bulles (tooltips) contextuelles ou des aides interactives lors de l'utilisation.
+  \item Marquer des sections du guide comme lues.
+\end{itemize}
+
+
+\noindent Après avoir présenté les besoins fonctionnels relatifs à l'application modérateur, nous décrivons dans ce qui suit les besoins fonctionnels dédiés à l'application financier.
+\subsection{Gestion financière}
+
+\subsubsection{Planifier les paiements (livreurs, restaurants) via un calendrier basique}
+\begin{itemize}
+  \item Définir et planifier les échéances de paiement par bénéficiaire et par période.
+  \item Enregistrer les modes de paiement, références et statuts (prévu, payé, en attente).
+  \item Notifier automatiquement les bénéficiaires et le financier avant/à l’échéance.
+  \item Exporter le planning des paiements (CSV) pour partage/archivage.
+\end{itemize}
+
+\subsubsection{Calculer les coûts de livraison et optimiser les marges}
+\begin{itemize}
+  \item Consolider les composantes de coût (distance, temps, commission, frais fixes).
+  
+  \item Simuler l’impact de variations (frais, commissions) sur la marge.
+  
+\end{itemize}
+
+\subsubsection{Suivi du financement des partenaires}
+\begin{itemize}
+  \item Enregistrer les apports par partenaire (montant, date, conditions).
+  \item Visualiser le cumul investi, le solde disponible et l’affectation des fonds.
+  \item Produire un rapport d’utilisation des fonds par poste de dépense.
+
+\end{itemize}
+
+\subsubsection{Contrôle des commissions par produit et taux de gain}
+\begin{itemize}
+  \item Définir des barèmes de commission par produit.
+ 
+
+  
+\end{itemize}
+
+\subsubsection{Générer les bilans salaires (livreurs, personnels, restaurants)}
+\begin{itemize}
+  \item Consolider les variables de paie (heures, commandes, bonus/pénalités).
+
+  \item Générer les fiches de paie/états récapitulatifs (PDF/CSV).
+ 
+\end{itemize}
+
+\subsubsection{Gérer les partenariats financiers (investissements)}
+\begin{itemize}
+  \item Enregistrer les termes contractuels et l’échéancier des décaissements.
+  \item Suivre les critères d’éligibilité et pièces justificatives attendues.
+
+  \item Reporter l’avancement dans un tableau de bord dédié.
+\end{itemize}
+
+\subsubsection{Fournir des bilans financiers hebdomadaires à l’Admin}
+\begin{itemize}
+  \item Agréger revenus, coûts et marges de la semaine (vue synthétique).
+  \item Comparer aux semaines précédentes (tendances, écarts significatifs).
+  \item Générer un rapport détaillé.
+  \item Diffuser automatiquement à l’Admin (export).
+\end{itemize}
+\section{Les besoins non fonctionnels}
+
+
+Dans notre cas, les besoins non fonctionnels visent à garantir la qualité globale du système et à assurer une utilisation optimale par les différents acteurs. Ils se déclinent comme suit :  
+
+\begin{itemize}
+    \item \textbf{Ergonomie} :  
+    L’application doit offrir des interfaces conviviales, intuitives et lisibles afin de faciliter l’interaction homme-machine et améliorer l’expérience utilisateur.  
+
+    \item \textbf{Réutilisabilité} :  
+    L’application doit être conçu de manière à permettre la modification et la réutilisation du code, favorisant ainsi l’évolutivité et la maintenance.  
+
+    \item \textbf{Disponibilité} :  
+    L’application doit être disponible en permanence pour être accessible à tout utilisateur, à tout moment.  
+
+    \item \textbf{Performance} :  
+    L’application doit assurer un temps de réponse rapide et constant, quel que soit le type d’action effectuée par l’utilisateur.  
+
+    \item \textbf{Sécurité} :  
+    Étant donné que l’application manipule des données confidentielles, l’accès aux différents espaces doit être protégé par des mécanismes robustes d’authentification et d’autorisation :  
+    \begin{itemize}
+        \item Les mots de passe doivent être stockés de manière sécurisée (cryptage dans la base de données).  
+        \item L’accès se fait via un système d’authentification basé sur des \textit{tokens}.  
+        \item Chaque \textit{token} contient les informations nécessaires pour authentifier l’utilisateur courant et garantir la sécurité des échanges entre les services Web.  
+    \end{itemize}
+\end{itemize}
+
+\section{Product Backlog}
+
+\subsection*{Méthode d’estimation : Planning Poker (Fibonacci)}
+L’estimation de la complexité est réalisée selon la méthode \textit{Planning Poker}, en utilisant la suite de Fibonacci \{1, 2, 3, 5, 8, 13\}. Ces valeurs représentent une \textbf{taille relative} (et non des heures) qui combine :
+\begin{itemize}
+    \item l’effort de développement,
+    \item l’incertitude fonctionnelle et technique,
+    \item les dépendances et les risques,
+    \item l’ampleur des tests et validations.
+\end{itemize}
+Le \textbf{point de référence} (\(1\)) correspond à une tâche très simple et bien comprise. Plus le chiffre est élevé, plus la tâche est conséquente ou incertaine. En cas d’incertitude élevée, on privilégie l’augmentation de la taille pour refléter le risque.
+
+\subsubsection*{Légende des niveaux de complexité (indicative)}
+\begin{center}
+\begin{tabular}{|c|p{10cm}|}
+\hline
+\textbf{Valeur} & \textbf{Interprétation indicative} \\
+\hline
+1 & Très simple, modification mineure, faible risque. \\
+\hline
+2 & Simple, peu de cas aux limites, faible intégration. \\
+\hline
+3 & Modéré, logique métier claire, quelques dépendances. \\
+\hline
+5 & Significatif, plusieurs écrans/états, intégrations tierces limitées. \\
+\hline
+8 & Complexe, intégrations externes ou temps réel, risques non négligeables. \\
+\hline
+13 & Très complexe, forte incertitude, parcours multi-acteurs, temps réel + géolocalisation. \\
+\hline
+\end{tabular}
+\end{center}
+
+\bigskip
+
+Le tableau suivant présente le \textbf{Product Backlog} consolidé (Modérateur \& Financier) avec \textbf{ID}, \textbf{Feature}, \textbf{Priorité} et \textbf{Complexité (Fibonacci)}. \\
+Où :
+\begin{itemize}[label=--]
+  \item \textbf{ID} : identifiant de l’\textit{user story}.
+  \item \textbf{Feature} : groupement fonctionnel pour ordonner les \textit{user stories}.
+  \item \textbf{User Story} : description au format \emph{« En tant que … je veux … afin de … »}.
+  \item \textbf{Priorité} : importance métier et ordre de réalisation (Haute/Moyenne/Basse).
+  \item \textbf{Complexité} : difficulté relative estimée via Fibonacci \{1,2,3,5,8,13\}.
+\end{itemize}
+
+{\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{longtable}{|p{0.06\textwidth}|p{0.20\textwidth}|p{0.42\textwidth}|p{0.10\textwidth}|p{0.15\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Feature} & \textbf{User Story} & \textbf{Priorité} & \textbf{Complexité} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Feature} & \textbf{User Story} & \textbf{Priorité} & \textbf{Complexité} \\
+\hline
+\endhead
+
+% --- Gestion des utilisateurs ---
+1 & \multirow{3}{*}{\shortstack[l]{Gestion des \\ utilisateurs}} 
+  & En tant qu’utilisateur je veux m’inscrire afin de créer un compte. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+2 &   & En tant qu’utilisateur je veux me connecter afin d’accéder à mon espace personnel. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+3 &   & En tant qu’utilisateur je veux recevoir un mail d’activation afin de valider mon compte. & Moyenne & 3 \\
+\hline
+
+% --- Gestion des clients/livreurs/restaurants ---
+4 & \multirow{2}{*}{\shortstack[l]{Gestion des \\ comptes clients,\\ livreurs et\\ restaurants}}
+
+  & En tant que modérateur je veux activer ou suspendre les comptes clients, livreurs et restaurants afin d’assurer la conformité. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+5 &   & En tant que modérateur je veux superviser les livreurs afin de suivre l’activité et la qualité de service. & Haute & 8 \\
+\hline
+
+% --- Gestion des zones et shifts ---
+6 & \multirow{4}{*}{\shortstack[l]{Gestion des\\ zones et shifts}}
+  & En tant que modérateur je veux ajouter une zone de livraison afin d’étendre la couverture. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+7 &   & En tant que modérateur je veux modifier ou supprimer une zone existante afin de garder des périmètres à jour. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+8 &   & En tant que modérateur je veux affecter manuellement un livreur ou un restaurant à une zone si nécessaire. & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+9 &   & En tant que modérateur je veux accepter ou rejeter un shift proposé afin de garantir la disponibilité opérationnelle. & Moyenne & 3 \\
+\hline
+
+% --- Gestion des restaurants (modérateur) ---
+10 & \multirow{4}{*}{\shortstack[l]{Gestion des\\ restaurants }} 
+   & En tant que modérateur je veux consulter tous les produits des restaurants afin de vérifier la conformité. & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+11 &   & En tant que modérateur je veux valider et approuver les restaurants afin d’autoriser leur mise en ligne. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+12 &   & En tant que modérateur je veux consulter les détails de performance d’un restaurant afin d’identifier des actions d’amélioration. & Moyenne & 8 \\
+\cline{1-1}\cline{3-5}
+13 &   & En tant que modérateur je veux consulter les promotions des restaurants afin d’en contrôler la pertinence. & Moyenne & 3 \\
+\hline
+
+% --- Gestion des promotions ---
+14 & \multirow{4}{*}{\shortstack[l]{Gestion des\\ promotions}} 
+   & En tant que modérateur je veux consulter et configurer des promotions afin d’aligner les règles globales. & Haute & 5 \\
+
+\hline
+
+% --- Gestion des réclamations ---
+18 & \multirow{4}{*}{\shortstack[l]{Gestion des\\ réclamations}} 
+   & En tant que modérateur je veux traiter les réclamations clients afin de résoudre rapidement les incidents. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+19 &   & En tant que modérateur je veux recevoir une notification push lors de la création d’une réclamation afin d’agir sans délai. & Haute & 3 \\
+\cline{1-1}\cline{3-5}
+20 &   & En tant que système je veux traiter automatiquement une réclamation via un modèle d’IA afin d’accélérer le tri et les réponses. & Haute & 8 \\
+\cline{1-1}\cline{3-5}
+21 &   & En tant que modérateur je veux consulter et répondre aux réclamations avec des détails enrichis par l’IA afin d’améliorer la qualité de service. & Haute & 5 \\
+\hline
+
+% --- Intégration d'une boîte mail ---
+22 & \multirow{3}{*}{\shortstack[l]{Intégration\\ boîte mail }} 
+   & En tant que modérateur je veux recevoir et consulter tous les e-mails entrants via l’intégration Gmail. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+23 &   & En tant que modérateur je veux supprimer un ou plusieurs e-mails afin d’assurer l’hygiène de la boîte. & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+24 &   & En tant que modérateur je veux envoyer un e-mail (réponse ou nouveau) afin de communiquer avec les parties prenantes. & Haute & 5 \\
+\hline
+
+% --- Aide et guide in-app ---
+25 & \multirow{4}{*}{\shortstack[l]{Aide et\\ guide in-app}} 
+   & En tant qu’modérateur je veux accéder au guide in-app depuis le tableau de bord principal. & Moyenne & 2 \\
+\cline{1-1}\cline{3-5}
+26 &   & En tant qu’modérateur je veux consulter des tutoriels pas-à-pas pour les fonctionnalités clés (réclamations, promotions, etc.). & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+27 &   & En tant qu’modérateur je veux recevoir des info-bulles contextuelles (tooltips) lors de l’utilisation. & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+28 &   & En tant qu’modérateur je veux marquer des sections du guide comme lues afin de suivre ma progression. & Basse & 2 \\
+\hline
+
+% ===================== Partie FINANCIER =====================
+
+% --- Planification des paiements ---
+29 & \multirow{4}{*}{\shortstack[l]{Planification\\ des paiements}} 
+   & En tant que financier je veux définir et planifier les échéances de paiement par bénéficiaire et par période. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+30 &   & En tant que financier je veux enregistrer les modes de paiement, références et statuts (prévu, payé, en attente). & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+31 &   & En tant que système je veux notifier automatiquement les bénéficiaires et le financier avant/à l’échéance. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+32 &   & En tant que financier je veux exporter le planning des paiements (CSV) pour partage/archivage. & Moyenne & 3 \\
+\hline
+
+% --- Coûts et marges ---
+33 & \multirow{2}{*}{\shortstack[l]{Coûts de livraison\\ \& marges}} 
+   & En tant que financier je veux consolider les composantes de coût (distance, temps, commission, frais fixes). & Haute & 8 \\
+\cline{1-1}\cline{3-5}
+34 &   & En tant que financier je veux simuler l’impact de variations (frais, commissions) sur la marge. & Haute & 5 \\
+\hline
+
+% --- Financement des partenaires ---
+35 & \multirow{3}{*}{\shortstack[l]{Financement\\ des partenaires}} 
+   & En tant que financier je veux enregistrer les apports par partenaire (montant, date, conditions). & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+36 &   & En tant que financier je veux visualiser le cumul investi, le solde disponible et l’affectation des fonds. & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+37 &   & En tant que financier je veux produire un rapport d’utilisation des fonds par poste de dépense. & Moyenne & 5 \\
+\hline
+
+% --- Commissions ---
+38 & Commissions par produit & En tant que financier je veux définir des barèmes de commission par produit afin de contrôler le taux de gain. & Haute & 5 \\
+\hline
+
+% --- Bilans salariaux ---
+39 & \multirow{2}{*}{\shortstack[l]{Bilans\\ salariaux}} 
+   & En tant que financier je veux consolider les variables de paie (heures, commandes, bonus/pénalités). & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+40 &   & En tant que financier je veux générer des fiches de paie/états récapitulatifs (PDF/CSV). & Haute & 5 \\
+\hline
+
+% --- Partenariats financiers (investissements) ---
+41 & \multirow{3}{*}{\shortstack[l]{Partenariats\\ financiers}} 
+   & En tant que financier je veux enregistrer les termes contractuels et l’échéancier des décaissements. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+42 &   & En tant que financier je veux suivre les critères d’éligibilité et les pièces justificatives attendues. & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+43 &   & En tant que financier je veux reporter l’avancement dans un tableau de bord dédié. & Moyenne & 5 \\
+\hline
+
+% --- Bilans hebdomadaires ---
+44 & \multirow{4}{*}{\shortstack[l]{Bilans financiers\\ hebdomadaires}} 
+   & En tant qu’Admin je veux agréger revenus, coûts et marges de la semaine (vue synthétique). & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+45 &   & En tant qu’Admin je veux comparer aux semaines précédentes (tendances, écarts significatifs). & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+46 &   & En tant qu’Admin je veux générer un rapport détaillé hebdomadaire. & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+47 &   & En tant que système je veux diffuser automatiquement ce rapport à l’Admin (export). & Moyenne & 3 \\
+\hline
+
+% --- Total ---
+\multicolumn{4}{|c|}{\textbf{Total}} & \textbf{206} \\
+\hline
+\end{longtable}}
+
+\bigskip
+
+
+\section{Diagramme de cas d'utilisation général}
+\subsection{Identification des acteurs}
+Un acteur est une entité externe (une personne, un matériel ou un logiciel) qui interagit
+avec le système dans le but de réaliser une valeur ajoutée. Dans le cas de notre projet,
+les acteurs sollicitant le système sont :
+
+\begin{itemize}
+  \item \textbf{Modérateur} : acteur chargé du contrôle et de la supervision de la plateforme,
+  incluant l’activation ou la suspension des comptes, la validation des restaurants,
+  la gestion des promotions, des zones de livraison, des réclamations et l’intégration
+  de la boîte mail.
+  
+  \item \textbf{Financier} : responsable de la planification et du suivi des paiements,
+  de l’analyse des coûts et marges, de la gestion des financements des partenaires,
+  des commissions, des bilans financiers et salariaux ainsi que des partenariats financiers.
+  
+  \item \textbf{Système} : composant automatisé qui envoie des notifications, traite
+  les réclamations via l’IA, génère des rapports ou bilans périodiques et déclenche
+  certaines actions sans intervention humaine.
+\end{itemize}
+
+\subsection{Diagramme de cas d'utilisation}
+Le diagramme de cas d’utilisation général de notre projet est illustré par la figure
+suivante :
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.35]{images/usecase (1).png}
+    \caption{Diagramme de cas d'utilisation général}
+\end{figure}
+\subsection{Diagramme de classes}
+    Le diagramme de classes général de notre projet est illustré par la figure suivante:
+
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{images/class.png}
+    \caption{Diagramme de classes général}
+suivante :
+18
+
+\end{figure}
+\section{L'environnement de développement et le choix technique}
+Dans la section suivante, nous allons présenter l'environnement matériel, logiciel et les choix
+technologiques.
+
+\subsection{Environnement matériel}
+Pour mener à terme la réalisation, nous avons utilisé comme environnement matériel un
+ordinateur ayant les caractéristiques suivantes :
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.5} % Increase row height for comfort
+\setlength{\tabcolsep}{12pt} % Increase column width for readability
+\begin{tabular}{|>{\bfseries}l|l|}
+\hline
+\textbf{Caractéristique} & \textbf{Description} \\
+\hline
+Marque & DELL \\
+\hline
+Processeur & i7 \\
+\hline
+RAM & 16 Go \\
+\hline
+Disque dur & 120 Go SSD \\
+\hline
+Système d'exploitation & Windows 10 Professionnel 64 bits \\
+\hline
+\end{tabular}
+\caption{Environnement matériel}
+\label{table:env-materiel}
+\end{table}
+
+\subsection{Environnement logiciel}
+
+
+% ================= JIRA =================
+\noindent
+\begin{minipage}{0.75\textwidth}
+  \textbf{JIRA} \newline 
+  Jira est une plateforme multifonction qui vise à faciliter la gestion de projet en aidant à suivre les tâches, identifier les blocages et partager des informations entre les membres d’une équipe. 
+  À l’origine dédiée au développement logiciel, la solution peut aujourd’hui s’adapter à des projets marketing, finance, RH, etc.
+\end{minipage}%
+\hfill
+\begin{minipage}{0.18\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/jiralogo.png}
+\end{minipage}
+
+\vspace{1cm}
+
+% ================= DRAW.IO =================
+\noindent
+\begin{minipage}{0.75\textwidth}
+  \textbf{DRAW.IO} \newline 
+  Draw.io est un logiciel de diagramme en ligne simple et puissant qui permet de créer facilement des diagrammes, des organigrammes, des schémas et bien plus encore. 
+  Avec une interface intuitive et conviviale, Draw.io offre une large gamme d'outils de dessin et de formes pré-définies pour vous aider à donner vie à vos idées visuelles.
+\end{minipage}%
+\hfill
+\begin{minipage}{0.18\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/drawio.png}
+\end{minipage}
+
+\vspace{1cm}
+
+% ================= POSTMAN =================
+\noindent
+\begin{minipage}{0.75\textwidth}
+  \textbf{POSTMAN} \newline 
+  Postman est un outil qui permet aux développeurs de tester et de documenter les API (Application Programming Interface). 
+  Il permet de créer des requêtes HTTP (GET, POST, PUT, etc.), de gérer les paramètres et les entêtes, de vérifier les réponses et les statuts de retour, et de sauvegarder des requêtes pour une utilisation ultérieure.
+\end{minipage}%
+\hfill
+\begin{minipage}{0.18\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/postman.png}
+\end{minipage}
+
+\vspace{1cm}
+
+% ================= INTELLIJ =================
+\noindent
+\begin{minipage}{0.75\textwidth}
+  \textbf{INTELLIJ} \newline 
+  IntelliJ Idea est un IDE (environnement de développement intégré), c'est-à-dire un logiciel spécialisé dans l’écriture de code. 
+  Au fil des ans, il s’est imposé comme une référence dans le monde Java et plus globalement des langages de programmation autour de la JVM. 
+  Il supporte également de nombreux autres langages tels que JavaScript, HTML, CSS, TypeScript.
+\end{minipage}%
+\hfill
+\begin{minipage}{0.18\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/intelij.png}
+\end{minipage}
+
+\vspace{1cm}
+
+% ================= VSCODE =================
+\noindent
+\begin{minipage}{0.75\textwidth}
+  \textbf{VSCODE} \newline 
+  Visual Studio Code (VSCode) est un éditeur de code source et un environnement de développement intégré (IDE) de Microsoft. 
+  Il est open-source et cross-platform, c’est-à-dire qu’il fonctionne sur Windows, Linux et Mac. 
+  Il a été conçu pour les développeurs web, mais il prend en charge de nombreux autres langages de programmation tels que C++, Python, Java, etc.
+\end{minipage}%
+\hfill
+\begin{minipage}{0.18\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/vscode.png}
+\end{minipage}
+
+\vspace{1cm}
+
+\subsection{Choix technique}
+
+
+% ================= SPRING BOOT =================
+\noindent
+\begin{minipage}{0.75\textwidth}
+  \textbf{SPRING BOOT} \newline 
+  Spring Boot est un framework de développement Java. Il permet ainsi la création et le développement d'API. 
+  Sa principale originalité réside dans le fait qu'il facilite considérablement ces capacités de développement 
+  grâce à une réduction importante de la complexité des configurations. Spring Boot est un projet qui s'appuie 
+  sur le Spring Framework, un des meilleurs frameworks 2023. Il est solide, sûr et efficace. Il offre un moyen 
+  plus facile et plus rapide de mettre en place, de configurer et d'exécuter des applications simples et basées sur le Web.
+\end{minipage}%
+\hfill
+\begin{minipage}{0.18\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/spring.png}
+\end{minipage}
+
+\vspace{1cm} % espace entre sections
+
+
+\noindent
+\begin{minipage}{0.75\textwidth}
+  \textbf{MONGODB} \newline 
+  MongoDB est une base de données NoSQL open source. Puisqu’il s’agit d’une base de données non relationnelle, 
+  elle peut traiter des données structurées, semi-structurées et non structurées. 
+  Elle utilise un modèle de données non relationnel, orienté document, et un langage de requête non structuré.
+\end{minipage}%
+\hfill
+\begin{minipage}{0.18\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/mongo.png}
+\end{minipage}
+
+\vspace{1cm} % space between sections
+
+% ================= FLUTTER =================
+\noindent
+\begin{minipage}{0.75\textwidth}
+  \textbf{ANGULAR} \newline 
+Angular est une plateforme de développement, construite sur TypeScript. En tant que plateforme, Angular comprend Un cadre basé sur des composants pour la création d'applications web évolutives.
+Une collection de bibliothèques bien intégrées qui couvrent une grande variété de fonctionnalités, notamment le routage, la gestion des formulaires, la communication client-serveur, etc.
+\end{minipage}%
+\hfill
+\begin{minipage}{0.18\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/angular.png}
+\end{minipage}
+
+\section{L’architecture du système}
+L’architecture désigne la structure générale inhérente à un système informatique, 
+l'organisation des différents éléments du système (logiciels et/ou matériels et/ou humains et/ou informations) 
+et des relations entre les éléments.
+
+\subsection{Architecture MVVM}
+
+Angular 19 est conçu autour d'une architecture \textbf{component-based}, qui sépare les responsabilités en trois couches principales inspirées de \textbf{MVVM} :
+
+\begin{itemize}
+    \item \textbf{Model} : représente les données et la logique métier. Dans Angular, cela inclut :
+    \begin{itemize}
+        \item les interfaces TypeScript pour les entités (par exemple, les modèles de paiements ou d'alertes pour le dashboard Financier),
+        \item les services qui gèrent les interactions avec le backend via HTTP.
+    \end{itemize}
+    Le Model est passif et ne contient pas de logique UI, ce qui facilite l'intégration avec des outils comme NgRx pour une gestion d'état immutable.
+    
+    \item \textbf{View} : correspond à l'interface utilisateur visible, rendue via des templates HTML et des styles SCSS/CSS. Les composants Angular (comme ceux pour les tableaux de KPIs dans le dashboard Modérateur) bindent dynamiquement les données via des directives et des pipes, assurant une mise à jour automatique de l'UI en réponse aux changements d'état.
+    
+    \item \textbf{ViewModel} : agit comme intermédiaire entre le Model et la View, gérant la logique de présentation et les interactions utilisateur. Dans Angular, les classes de composants jouent ce rôle, en exposant des propriétés réactives (via \textit{Signals}) et en orchestrant les flux de données asynchrones avec RxJS. 
+    Cela diffère de MVC, où un \textit{Controller} gère explicitement les requêtes et réponses ; dans MVVM, le binding bidirectionnel (\textit{data binding}) rend l'architecture plus déclarative et réactive, idéal pour les dashboards en temps réel.
+\end{itemize}
+
+\subsubsection{Patterns complémentaires}
+
+Angular intègre également d'autres patterns pour améliorer la structure et la maintenabilité :
+
+\begin{itemize}
+    \item \textbf{Module Pattern} : l'application est divisée en modules (NgModules ou \textit{standalone components} en Angular 19), permettant un \textit{lazy loading} pour charger les fonctionnalités à la demande, optimisant les performances des dashboards.
+    
+    \item \textbf{Service Layer Pattern} : les services injectables gèrent la logique transverse (authentification, appels API), favorisant la réutilisabilité et la séparation des préoccupations (SoC).
+    
+    \item \textbf{Observer Pattern} : via RxJS, pour gérer les événements asynchrones comme les notifications d'anomalies dans le dashboard Modérateur.
+\end{itemize}
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.55]{images/mvvm.png}
+    \caption{Architecture MVVM}
+\end{figure}
+\subsection{Architecture Monolithique}
+L'architecture monolithique désigne une approche traditionnelle où tous les composants d'une application sont intégrés dans une seule base de code. Cette architecture se caractérise par une structure centralisée où toute la logique métier, les interactions avec la base de données et l'interface utilisateur sont regroupées dans un seul bloc de code. Cela peut faciliter le développement initial car tout est réuni, mais à mesure que l'application se développe, plusieurs défis apparaissent. L'un des principaux inconvénients de cette architecture est qu'elle devient difficile à scaler, car l'ensemble du système doit être mis à l'échelle. De plus, la maintenance et les tests deviennent plus complexes au fur et à mesure de la taille de l'application, car toute modification dans une partie du code peut impacter l'ensemble du système. En outre, elle manque de flexibilité, ce qui rend difficile l'ajout de nouvelles fonctionnalités sans risquer de perturber le système existant.
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.25]{images/monolitique (1).png}
+    \caption{Architecture monolithique}
+\end{figure}
+
+\subsection{Architecture "Domain Driven Design" (DDD) et clean }
+Le \textbf{Design Piloté par le Domaine (DDD)} divise l'application en plusieurs domaines indépendants, chacun ayant ses propres règles métier, ce qui facilite la gestion de la complexité. Chaque domaine évolue selon les besoins de l’entreprise, tout en restant aligné avec ses objectifs. DDD encourage également la collaboration entre les équipes techniques et métier, garantissant une solution qui répond précisément aux exigences du secteur de la livraison de nourriture.
+
+La \textbf{Clean Architecture} complète DDD en séparant la logique métier des aspects techniques comme l'infrastructure. En organisant le système en couches, avec le domaine métier au centre, elle assure flexibilité, évolutivité et maintenabilité. Cette structure permet de faire évoluer l'application sans perturber les règles métier, facilitant ainsi son adaptation aux changements futurs.
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{images/ddd.jpg}
+    \caption{Architecture Clean et DDD}
+\end{figure}
+
+\subsection{Comparaison entre les deux architectures}
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{20pt} % Augmente l'espace dans les colonnes
+\renewcommand{\arraystretch}{1.3} % Augmente la hauteur des lignes pour plus de confort
+\begin{tabular}{|p{2cm}|p{5cm}|p{5cm}|} % Première colonne plus petite
+\hline
+\textbf{Aspect} & \textbf{Architecture \newline Monolithique} & \textbf{Domain Driven \newline Design} \\
+\hline
+Scalabilité & Limitée  nécessite de scaler l'ensemble du système & Hautement scalable grâce à la division en domaines \\
+\hline
+Maintenance & Plus difficile à maintenir à mesure que l'application grandit & Plus facile à maintenir avec des frontières claires \\
+\hline
+Flexibilité & Moins flexible pour changer ou ajouter de nouvelles fonctionnalités & Très flexible grâce à une conception modulaire \\
+\hline
+Complexité & Haute complexité dans des bases de code larges & Gère la complexité en se concentrant sur les domaines \\
+\hline
+Vitesse de développement & Rapide au début, mais plus lent à mesure que l'app grandit & Développement initial plus lent, mais plus soutenable à long terme \\
+\hline
+\end{tabular}
+\caption{Comparaison entre l'architecture Monolithique et le  (DDD)}
+\label{table:comparison}
+\end{table}
+\subsection{Justification du choix}
+Le choix du Design Piloté par le Domaine (DDD) présente plusieurs avantages par rapport à l'architecture monolithique. Il aligne directement le système avec les besoins métiers, facilite l'ajout de nouvelles fonctionnalités et l'adaptation des processus. DDD offre une meilleure modularité et permet de scaler chaque domaine indépendamment. Enfin, il simplifie la maintenance, car les changements dans un domaine n'affectent pas les autres, réduisant ainsi les bugs et améliorant les cycles de développement.
+
+\section{Architecture "Domain Driven Design"}
+
+\subsection{Domaine central (Core Domain)}
+
+Le \textbf{domaine central} constitue le cœur de l’architecture DDD. Il regroupe la
+\textbf{logique métier essentielle} de l’application, indépendamment de toute
+considération technique (base de données, interface utilisateur, frameworks, etc.).
+
+\medskip
+Il se concentre sur la \textbf{représentation des concepts métiers} (par ex.~: \emph{Commande}, \emph{Client}, \emph{Produit}).
+La logique y est exprimée à travers~:
+\begin{itemize}
+  \item des \textbf{Entités} (avec identité) ;
+  \item des \textbf{Value Objects} (valeurs immuables sans identité) ;
+  \item des \textbf{Agrégats} (regroupements cohérents d'entités/valeurs, avec un \emph{Aggregate Root}) ;
+  \item des \textbf{Services de domaine} (logique métier qui ne tient à aucune entité).
+\end{itemize}
+
+\noindent
+L’objectif est de conserver un \textbf{code métier pur}, exprimé dans un \emph{langage ubiquitaire},
+compréhensible aussi bien par les développeurs que par les experts métiers.
+
+\subsection{Le langage ubiquitaire}
+Le \textbf{langage ubiquitaire} est un vocabulaire partagé par l’ensemble des
+acteurs du projet : \emph{développeurs}, \emph{experts métiers} et autres intervenants.
+
+\medskip
+Il est construit directement à partir des \textbf{concepts métiers}
+(par ex.~: \emph{Commande}, \emph{Client}, \emph{Produit}, \emph{Facture}, \emph{Livraison})
+et s’applique de manière cohérente~:
+\begin{itemize}
+  \item dans les discussions avec les experts métiers ;
+  \item dans la documentation ;
+  \item dans le code (noms de classes, méthodes, variables, événements).
+\end{itemize}
+
+\medskip
+\noindent
+\textbf{Objectif}~: Éliminer toute ambiguïté et garantir que le code reflète
+fidèlement la compréhension commune du domaine.
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.35]{images/ubi.png}
+    \caption{Le langage ubiquitaire}
+\end{figure}
+\subsection{Contextes délimités (Bounded Contexts)}
+
+Un \textbf{contexte délimité} définit une frontière claire dans laquelle un \emph{modèle métier} est appliqué.
+Chaque sous-système ou domaine fonctionnel possède son \textbf{propre modèle}, indépendant des autres.
+
+\medskip
+Les interactions entre contextes se font via des \textbf{contrats explicites}~:
+\begin{itemize}
+  \item API synchrones ;
+  \item événements de domaine (\emph{Domain Events}) ;
+  \item messages asynchrones (par ex.~via \emph{Kafka}).
+\end{itemize}
+
+Cela évite la complexité d’un modèle unique partagé par toute l’application et facilite l’évolution
+de chaque partie sans impacter les autres.
+
+\subsection*{Exemple de découpages}
+
+\paragraph{Contexte \emph{Commande}}%
+Gère les règles liées aux commandes~: validation, paiement, états (\emph{créée}, \emph{payée}, \emph{expédiée}, etc.).
+
+\paragraph{Contexte \emph{Catalogue}}%
+Gère les \emph{Produits} et leurs caractéristiques (références, prix, descriptions, stocks logiques).
+
+\paragraph{Contexte \emph{Livraison}}%
+Gère la \emph{logistique} et le \emph{suivi de livraison} (préparation, transport, preuve de livraison).
+
+\subsection*{Exemple d’interactions entre contextes}
+
+\begin{itemize}
+  \item \textbf{Catalogue} publie un événement \emph{ProduitMisÀJour} (prix/stock) \(\rightarrow\) \textbf{Commande} réévalue la validité des paniers.
+  \item \textbf{Commande} émet \emph{CommandePayée} \(\rightarrow\) \textbf{Livraison} prépare l’expédition.
+  \item Contrats exposés via \textbf{API REST/GraphQL} et \textbf{messagerie} (Kafka) pour découpler temporellement.
+\end{itemize}
+
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{images/context.png}
+    \caption{Diagramme des Contextes Délimités}
+\end{figure}
+\subsection{La Clean Architecture}
+
+\subsubsection{1. Séparation en couches}
+
+La \textbf{Clean Architecture}, proposée par Robert C. Martin (Uncle Bob),
+repose sur la séparation stricte de l’application en \textbf{couches indépendantes}.
+Chaque couche a une responsabilité précise et ne dépend que de couches plus internes.
+
+\paragraph{a) Domaine (Core)} 
+Contient les entités et la logique métier fondamentale.
+Les entités sont des objets métiers indépendants de tout framework ou base de données.
+C’est la couche la plus stable, qui évolue très peu.
+
+\paragraph{b) Application} 
+Contient la logique métier spécifique aux cas d’utilisation (\emph{services applicatifs}).
+Elle orchestre les entités du domaine pour réaliser des scénarios précis 
+(ex.~: ``Créer une commande'', ``Payer une facture'').
+Cette couche est définie par des interfaces (\emph{ports}) que les couches externes doivent implémenter.
+
+\paragraph{c) Infrastructure} 
+Contient les implémentations techniques (base de données, API externes, Kafka, etc.).
+Les détails techniques changent plus souvent que la logique métier.
+Ces composants implémentent les interfaces définies par la couche Application.
+
+\paragraph{d) Interface Utilisateur} 
+Contient les contrôleurs, les vues et les interfaces avec l’utilisateur final.
+Exemples : API REST, front-end web ou mobile.
+Elle traduit les requêtes de l’utilisateur vers la couche Application et affiche les résultats.
+
+\subsubsection{2. Dépendances inversées}
+
+L’un des principes fondamentaux de la Clean Architecture est la \textbf{règle de dépendance} :
+les dépendances pointent toujours vers l’intérieur.
+
+\begin{itemize}
+  \item L’interface définie dans la couche Application sera implémentée dans Infrastructure, jamais l’inverse.
+  \item Cela permet :
+  \begin{itemize}
+    \item une forte \textbf{testabilité} (mock des interfaces),
+    \item une \textbf{modularité} accrue (changement de base de données ou d’UI sans toucher au Core),
+    \item une \textbf{isolation claire} entre la logique métier et les détails techniques.
+  \end{itemize}
+\end{itemize}
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{images/ddd.png}
+    \caption{Schéma de Clean Architecture}
+\end{figure}
+\section{Architecture logique}
+L'architecture logique décrit l'organisation interne des composants logiciels et leurs interactions, 
+indépendamment des choix techniques ou physiques.
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/logique.png}
+    \caption{Architecture logique}
+\end{figure}
+
+
+\section{Architecture physique}
+L'architecture physique décrit l'organisation des composants matériels et des ressources systèmes, ainsi que leurs interactions, en tenant compte des contraintes techniques et de l'infrastructure matérielle.
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{images/physique.png}
+    \caption{Architecture physique}
+\end{figure}
+\section{Planification des sprints}
+Dans le tableau suivant, nous présentons la planification de nos sprints :
+\begin{table}[H]
+\centering
+\caption{Planification des sprints (répartition logique)}
+\label{tab:planif-sprints}
+\begin{tabular}{|l|p{9cm}|c|c|}
+\hline
+\textbf{Sprint} & \textbf{User Stories} & \textbf{Vélocité} & \textbf{Estimation} \\
+\hline
+Sprint 1  &
+US 1, US 2, US 3, US 4, US 5, US 6, US 7, US 8, 
+US 9, US 10, US 11, US 12, US 13 
+ &
+69 & 28 jours \\
+\hline
+Sprint 2  &
+US 14, US 15, US 16, US 17, US 18, US 19, 
+US 20, US 21, US 22, US 23, US 24, US 25, US 26, US 27, US 28
+ &
+68 & 28 jours \\
+\hline
+Sprint 3  &
+US 29, US 30, US 31, US 32, US 33, US 34, 
+US 35, US 36, US 37, US 38, US 39, US 40, 
+US 41, US 42, US 43, US 44, US 45, US 46, US 47
+ &
+69 & 28 jours \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Dans ce chapitre, nous avons détaillé les exigences fonctionnelles et non fonctionnelles du produit à réaliser, ainsi que la planification des sprints. Cette organisation permet d'assurer une évolution continue du projet, en répondant aux besoins métiers tout en respectant les contraintes techniques et temporelles.

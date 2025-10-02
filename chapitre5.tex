@@ -1,0 +1,217 @@
+\chapter{Sprint 3}{\fontfamily{lmss}\selectfont}
+Ce chapitre décrit le déroulement du deuxième sprint, en détaillant les phases d’ana-
+lyse, de conception et de mise en œuvre, aboutissant à un incrément prêt à être livré.
+\section{La spécification fonctionnelle}
+Cette section est dédiée à la présentation de notre backlog du sprint, accompagné du diagramme des cas d’utilisation, afin de clarifier les fonctionnalités développées.
+\subsection{Le Backlog du sprint }
+Le backlog de produit du sprint 3 va englober les User stories définis dans le tableau
+suivant :
+
+{\setlength{\tabcolsep}{4pt} % rétrécit l'espace interne des cellules
+\renewcommand{\arraystretch}{1.15} % un peu plus d'interligne dans les lignes
+\small
+\begin{longtable}{|p{0.06\textwidth}|p{0.25\textwidth}|p{0.40\textwidth}|p{0.10\textwidth}|p{0.15\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Feature} & \textbf{User Story} & \textbf{Priorité} & \textbf{Complexité} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Feature} & \textbf{User Story} & \textbf{Priorité} & \textbf{Complexité} \\
+\hline
+\endhead
+
+% --- Planification des paiements ---
+29 & \multirow{4}{*}{\shortstack[l]{Planification\\ des paiements}} 
+   & En tant que financier je veux définir et planifier les échéances de paiement par bénéficiaire et par période. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+30 &   & En tant que financier je veux enregistrer les modes de paiement, références et statuts (prévu, payé, en attente). & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+31 &   & En tant que système je veux notifier automatiquement les bénéficiaires et le financier avant/à l’échéance. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+32 &   & En tant que financier je veux exporter le planning des paiements (CSV) pour partage/archivage. & Moyenne & 3 \\
+\hline
+
+% --- Coûts et marges ---
+33 & \multirow{2}{*}{\shortstack[l]{Coûts de livraison\\ \& marges}} 
+   & En tant que financier je veux consolider les composantes de coût (distance, temps, commission, frais fixes). & Haute & 8 \\
+\cline{1-1}\cline{3-5}
+34 &   & En tant que financier je veux simuler l’impact de variations (frais, commissions) sur la marge. & Haute & 5 \\
+\hline
+
+% --- Financement des partenaires ---
+35 & \multirow{3}{*}{\shortstack[l]{Financement\\ des partenaires}} 
+   & En tant que financier je veux enregistrer les apports par partenaire (montant, date, conditions). & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+36 &   & En tant que financier je veux visualiser le cumul investi, le solde disponible et l’affectation des fonds. & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+37 &   & En tant que financier je veux produire un rapport d’utilisation des fonds par poste de dépense. & Moyenne & 5 \\
+\hline
+
+% --- Commissions ---
+38 & Commissions par produit & En tant que financier je veux définir des barèmes de commission par produit afin de contrôler le taux de gain. & Haute & 5 \\
+\hline
+
+% --- Bilans salariaux ---
+39 & \multirow{2}{*}{\shortstack[l]{Bilans\\ salariaux}} 
+   & En tant que financier je veux consolider les variables de paie (heures, commandes, bonus/pénalités). & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+40 &   & En tant que financier je veux générer des fiches de paie/états récapitulatifs (PDF/CSV). & Haute & 5 \\
+\hline
+
+% --- Partenariats financiers (investissements) ---
+41 & \multirow{3}{*}{\shortstack[l]{Partenariats\\ financiers}} 
+   & En tant que financier je veux enregistrer les termes contractuels et l’échéancier des décaissements. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+42 &   & En tant que financier je veux suivre les critères d’éligibilité et les pièces justificatives attendues. & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+43 &   & En tant que financier je veux reporter l’avancement dans un tableau de bord dédié. & Moyenne & 5 \\
+\hline
+
+% --- Bilans financiers hebdomadaires ---
+44 & \multirow{4}{*}{\shortstack[l]{Bilans financiers\\ hebdomadaires}} 
+   & En tant qu’Admin je veux agréger revenus, coûts et marges de la semaine (vue synthétique). & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+45 &   & En tant qu’Admin je veux comparer aux semaines précédentes (tendances, écarts significatifs). & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+46 &   & En tant qu’Admin je veux générer un rapport détaillé hebdomadaire. & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+47 &   & En tant que système je veux diffuser automatiquement ce rapport à l’Admin (export). & Moyenne & 3 \\
+\hline
+
+\end{longtable}
+
+\subsection{Le diagramme de cas d’utilisation}
+\noindent Le diagramme de cas d’utilisation du notre deuxième Sprint est présenté dans la \textbf{Figure 5.1}
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{images/usecase3 (1).png}
+    \caption{Diagramme de cas d’utilisation du sprint 3}
+\end{figure}
+
+
+\section{La conception}
+Dans la section suivante, nous allons présenter la conception du troisième sprint.
+\subsection{Diagramme de classes}
+La \textbf{Figure 5.2} illustre le diagramme de classes du troisième sprint : \\ 
+Chaque couleur représente un sprint 
+\begin{figure}[H]
+   \raggedright
+  \fcolorbox[HTML]{0050EF}{0050EF}{\textcolor{black}{Sprint 1}}
+   \fcolorbox[HTML]{A20025}{A20025}{\textcolor{black}{Sprint 2}}
+   \fcolorbox[HTML]{4A890C}{4A890C}{\textcolor{black}{Sprint 3}}
+
+\end{figure}
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.35,angle =90]{images/class3 (1).png}
+    \caption{Diagramme de classes du troisième sprint}
+\end{figure}
+
+\subsection{Diagramme de séquence du cas « Réassigner un livreur »}
+Le diagramme de séquence Réassigner un livreur est affiché dans la figure suivante :
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45,angle=90]{images/reassignSEQ.png}
+    \caption{Diagramme de séquence du cas « Réassigner un livreur»}
+\end{figure}
+
+\subsection{Flux de données la commande}
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.37,angle=90]{images/Diagramme sans nom.drawio (7).png}
+    \caption{Flux de données la commande}
+\end{figure}
+\noindent Le flux de gestion d’une commande se déroule comme suit :  
+\begin{itemize}
+    \item Le client passe une commande qui est transmise au restaurant.  
+    \item Le restaurant peut refuser la commande (le client est alors notifié) ou l’accepter.  
+    \item En cas d’acceptation, le statut passe à \textbf{PREPARING} et le système recherche le livreur le plus proche.  
+    \item Si aucun livreur n’est trouvé, une notification est envoyée au modérateur.  
+    \item Si un livreur est disponible, il reçoit une notification et peut accepter ou refuser la mission.  
+    \item En cas de refus, la commande est proposée au livreur suivant jusqu’à ce que tous refusent (notification au modérateur).  
+    \item Si un livreur accepte, ses informations sont ajoutées à la commande et le statut passe à \textbf{PICKED\_UP}.  
+    \item Le client reçoit une notification de suivi de la livraison.  
+    \item Une fois la commande livrée, le statut est mis à jour en \textbf{DELIVERED}, avec notifications envoyées au client et au restaurant.  
+\end{itemize}
+\subsection{Diagramme de séquence du cas «Réagir a un reel »}
+Le diagramme de séquence Réassigner un livreur est affiché dans la figure suivante :
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/reaction.png}
+    \caption{Diagramme de séquence du cas « Réagir a un reel»}
+\end{figure}
+
+
+\section{Réalisation}
+\section{Mise en place du pipeline CI/CD et de la supervision}
+
+\subsection{Objectifs et principes}
+Afin de sécuriser la mise en production de l’application \textit{legy}, nous avons industrialisé la chaîne de livraison via un pipeline \textbf{CI/CD} orchestré par \textbf{Jenkins}, un registre privé \textbf{Nexus} pour les images Docker, et un déploiement automatisé sur \textbf{Kubernetes}. Cette chaîne intègre nativement le contrôle qualité (\textbf{SonarQube}) et la \textbf{supervision} (\textbf{Prometheus} \& \textbf{Grafana}) pour fournir une observabilité temps réel et des boucles de retour rapides. L’objectif est de réduire les opérations manuelles, d’augmenter la traçabilité et d’améliorer la résilience en production.
+
+\subsection{Vue d’ensemble du pipeline}
+Le pipeline s’exécute sur chaque commit et déroule les étapes suivantes :
+\begin{enumerate}[label=\textbf{\alph*)}]
+  \item \textbf{Récupération du code et métadonnées Git} (SHA, branche, auteur, message) pour la traçabilité de bout en bout.
+  \item \textbf{Construction} de l’image Docker backend,frontend et \textbf{publication} vers Nexus avec un double tag \texttt{\$GIT\_SHA} et \texttt{latest} afin d’allier traçabilité (\textit{immutable}) et disponibilité immédiate.
+  \item \textbf{Analyse qualité} : lancement de SonarQube, build \& tests Maven (dans un conteneur dédié), exécution de l’analyse, puis \textbf{Quality Gate} bloquant en cas de non-conformité.
+  \item \textbf{Nettoyage} des images locales pour préserver l’espace disque de l’agent.
+  \item \textbf{Supervision} : provisioning automatisé de Prometheus (scrape des endpoints /actuator) et de Grafana (datasource et tableaux de bord standards importés).
+  \item \textbf{Déploiement} sur Kubernetes : nettoyage d’objets obsolètes, déploiement résilient des dépendances (Redis, Zookeeper, Kafka) avec \textit{retries}, création du secret de registre, application des manifests, \textit{rollout} contrôlé et vérifications d’état.
+  \item \textbf{Vérifications finales} : tests d’accessibilité des services (application, Prometheus, Grafana), inspection des ressources et connectivité de monitoring.
+  \item \textbf{Notifications} par email (succès/échec) contenant les informations de build, images déployées, URLs d’accès et liens Jenkins pour l’investigation.
+\end{enumerate}
+
+\subsection{Détails d’implémentation clés}
+
+\paragraph{Traçabilité et reproductibilité.}
+Le pipeline enrichit l’environnement avec \texttt{GIT\_SHA}, \texttt{GIT\_BRANCH}, \texttt{GIT\_COMMIT\_MESSAGE} et \texttt{GIT\_AUTHOR}, utilisés ensuite dans le tagging d’images, les rapports qualité et les notifications. Cette pratique facilite le \textit{roll-back}, l’audit et l’analyse post-incident.
+
+\paragraph{Sécurité de la supply chain.}
+L’authentification au registre Nexus s’appuie sur des \textit{credentials} Jenkins, avec \textit{retries} au login et au push pour tolérer les aléas réseau. Le secret \texttt{docker-registry} est régénéré côté cluster avant déploiement afin de garantir l’accès au registre privé.
+
+\paragraph{Qualité logicielle continue.}
+SonarQube est orchestré par le pipeline (containerisé, health-check, attente d’état \texttt{UP}), puis le build \& tests Maven (incluant \texttt{jacoco:report}) sont exécutés dans un container pour un socle d’exécution maîtrisé. Le \textbf{Quality Gate} est \textit{hard-stop} : le pipeline s’interrompt si les seuils ne sont pas atteints, empêchant toute promotion de code non conforme.
+
+\paragraph{Déploiement résilient sur Kubernetes.}
+Les dépendances (Redis, Zookeeper, Kafka) sont appliquées puis attendues avec \texttt{kubectl wait} (\textit{timeouts étendus} \& \textit{retries} + \textit{cleanup} sélectif des pods défaillants). L’application est mise à jour via \texttt{kubectl set image} et le \textit{rollout} est surveillé jusqu’au succès. En cas d’échec, la branche \textit{post/failure} expédie des journaux et états (pods, events, describe) pour accélérer le diagnostic.
+
+\paragraph{Observabilité par défaut.}
+Prometheus est déployé et \textit{health-checké} automatiquement ; il scrute l’endpoint \texttt{/actuator/prometheus}. Grafana est provisionné avec la datasource Prometheus et des \textit{dashboards} standards (Micrometer JVM \#4701, Spring Boot Statistics \#12900) importés via API, offrant une visibilité immédiate (JVM, HTTP, JDBC, etc.).
+
+\subsection{Bénéfices mesurés}
+\begin{itemize}
+  \item \textbf{Automatisation de bout en bout} (réduction des erreurs humaines, cadence accrue de livraison).
+  \item \textbf{Qualité garantie} avant déploiement (gates \& tests systématiques).
+  \item \textbf{Résilience opérationnelle} (retries, timeouts, santé applicative/cluster).
+  \item \textbf{Observabilité native} (métriques \& tableaux de bord prêts à l’emploi).
+  \item \textbf{Réactivité} aux incidents (alertes email, artefacts de debug, liens directs).
+\end{itemize}
+
+\paragraph{Risques \& mitigations.}
+\textit{Réseau/registre instable} (\textbf{mitigation} : retries \& timeouts) ; \textit{Dette technique} (\textbf{mitigation} : Quality Gate bloquant) ; \textit{Manque de visibilité} (\textbf{mitigation} : dashboards standard + alertes) ; \textit{Dérive de config} (\textbf{mitigation} : exécution containerisée et manifests versionnés).
+
+\subsection{Éléments concrets issus du pipeline}
+\begin{description}[leftmargin=1.2cm,style=nextline]
+  \item[\textbf{Images construites}] \texttt{\$IMAGE\_BACK:\$GIT\_SHA} et \texttt{latest} poussées sur Nexus.
+  \item[\textbf{Contrôle qualité}] SonarQube (container géré, attente d’état), build \& tests Maven, Quality Gate bloquant.
+  \item[\textbf{Déploiement K8s}] Création du secret registre, application des manifests, \textit{rollout} contrôlé, vérifs \texttt{/actuator/health} et \texttt{/actuator/prometheus}.
+  \item[\textbf{Monitoring}] Prometheus \& Grafana opérationnels avec dashboards importés automatiquement.
+  \item[\textbf{Notifications}] Emails de succès/échec avec détails du build, artefacts et liens Jenkins.
+\end{description}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.22,angle=90]{images/diagram-export-01-09-2025-16_14_58.png}
+    \caption{Chaîne CI/CD et supervision (vue d’ensemble).}
+\end{figure}
+
+\section{La Revue du Sprint}
+Au cours de ce sprint, nous avons finalisé l’ensemble des user stories prévues. Nous avons ensuite présenté notre avancement au Product Owner, qui a procédé aux tests des différentes fonctionnalités développées.
+
+\section{Conclusion}
+Dans ce chapitre, nous avons présenté les user stories réalisées au cours du sprint 2, en mettant en évidence leur conception et leur implémentation à travers divers diagrammes.
+
+\section{La Revue du Sprint}
+Au cours de ce sprint, nous avons finalisé l’ensemble des user stories prévues. Nous avons ensuite présenté notre avancement au Product Owner, qui a procédé aux tests des différentes fonctionnalités développées.
+\section{Conclusion}
+Dans ce chapitre, nous avons présenté les user stories réalisées au cours du sprint 2, en mettant en évidence leur conception et leur implémentation à travers divers diagrammes.

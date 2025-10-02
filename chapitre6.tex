@@ -1,0 +1,73 @@
+\documentclass[12pt,a4paper]{report}
+
+% Encoding and formatting
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+\begin{document}
+
+\chapter{Nexus Repository and Docker Push Stage}
+
+\section{What is Nexus Repository?}
+Nexus Repository is a private registry that stores and manages software artifacts, including Docker images. 
+In our project, it serves as our private Docker registry where we store the containerized versions of our Spring Boot application.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\textwidth]{nexus-diagram.png}
+    \caption{Example of Nexus Repository and Docker Push Workflow}
+    \label{fig:nexus-docker}
+\end{figure}
+
+\section{Understanding the Nexus Interface}
+When viewing the Nexus web interface, you will see:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Repository Structure:} Organized in folders by namespace (brama) and project (app-backend).
+    \item \textbf{Manifests:} Contains metadata about Docker images.
+    \item \textbf{Tags:} Version labels for different builds (latest, commit hashes).
+    \item \textbf{Blobs:} The actual data layers that make up Docker images.
+    \item \textbf{SHA256 Hashes:} Unique identifiers for each image layer and version.
+\end{itemize}
+
+\section{The Docker Push Stage in the Pipeline}
+
+\subsection{Purpose}
+The push stage uploads our built Docker images to the Nexus registry so they can be accessed by other systems, particularly our Kubernetes cluster for deployment.
+
+\subsection{Step-by-Step Process}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Image Building}  
+    The pipeline creates a Docker image from the Spring Boot application.  
+    Two tags are created: one with the git commit hash and one labeled \texttt{latest}.
+    
+    \item \textbf{Registry Authentication}  
+    The system logs into the Nexus registry using stored credentials.  
+    This ensures only authorized users can push images.
+    
+    \item \textbf{Image Upload}  
+    The Docker images are pushed to the registry.  
+    Both the commit-specific version and the latest version are uploaded.
+    
+    \item \textbf{Storage Organization}  
+    Images are stored under the path:  
+    \texttt{192.168.33.10:8083/brama/app-backend}  
+    Different versions are maintained for rollback capabilities.
+\end{enumerate}
+
+\section{Benefits of Using a Private Registry}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Security:} Application code remains within the organization's infrastructure rather than being stored on public platforms.
+    \item \textbf{Performance:} Faster image pulls during deployment since the registry is on the local network.
+    \item \textbf{Version Control:} Complete control over which versions are available and can be deployed.
+    \item \textbf{Access Management:} Fine-grained control over who can push or pull images.
+\end{itemize}
+
+\section{Integration with Deployment}
+After images are pushed to Nexus, the Kubernetes deployment stage references these images by their full registry path. 
+This creates a complete CI/CD pipeline where code changes automatically result in new images being built, stored, and deployed.  
+
+The registry serves as the bridge between the build process and the deployment process, ensuring that the exact same image that was built and tested is what gets deployed to production.
+
+\end{document}

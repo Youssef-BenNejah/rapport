@@ -1,0 +1,120 @@
+\chapter{Sprint 2}{\fontfamily{lmss}\selectfont}
+Ce chapitre décrit le déroulement du deuxième sprint, en détaillant les phases d’analyse, de conception et de mise en œuvre, aboutissant à un incrément prêt à être livré.
+\section{La spécification fonctionnelle}
+Cette section est dédiée à la présentation de notre backlog du sprint, accompagné du diagramme des cas d’utilisation, afin de clarifier les fonctionnalités développées.
+\subsection{Le Backlog du sprint }
+Le backlog de produit du sprint 2 va englober les User stories définis dans le tableau
+suivant :
+
+{\setlength{\tabcolsep}{4pt} % rétrécit l'espace interne des cellules
+\renewcommand{\arraystretch}{1.15} % un peu plus d'interligne dans les lignes
+\small
+\begin{longtable}{|p{0.06\textwidth}|p{0.20\textwidth}|p{0.42\textwidth}|p{0.10\textwidth}|p{0.15\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Feature} & \textbf{User Story} & \textbf{Priorité} & \textbf{Complexité} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Feature} & \textbf{User Story} & \textbf{Priorité} & \textbf{Complexité} \\
+\hline
+\endhead
+
+
+% --- Gestion des promotions ---
+14 & \multirow{2}{*}{\shortstack[l]{Gestion des\\ promotions}} 
+   & En tant que modérateur je veux consulter et configurer des promotions afin d’aligner les règles globales. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+15 &   & En tant que modérateur je veux créer ou supprimer des promotions afin de gérer les offres en temps réel. & Moyenne & 5 \\
+\hline
+
+% --- Gestion des réclamations ---
+16 & \multirow{6}{*}{\shortstack[l]{Gestion des\\ réclamations}} 
+   & En tant que modérateur je veux trier les réclamations par priorité afin de traiter les plus urgentes en premier. & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+17 &   & En tant que modérateur je veux assigner des réclamations à un membre de l’équipe afin de garantir un suivi efficace. & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+18 &   & En tant que modérateur je veux traiter les réclamations clients afin de résoudre rapidement les incidents. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+19 &   & En tant que modérateur je veux recevoir une notification push lors de la création d’une réclamation afin d’agir sans délai. & Haute & 3 \\
+\cline{1-1}\cline{3-5}
+20 &   & En tant que système je veux traiter automatiquement une réclamation via un modèle d’IA afin d’accélérer le tri et les réponses. & Haute & 8 \\
+\cline{1-1}\cline{3-5}
+21 &   & En tant que modérateur je veux consulter et répondre aux réclamations avec des détails enrichis par l’IA afin d’améliorer la qualité de service. & Haute & 5 \\
+\hline
+
+% --- Intégration d'une boîte mail ---
+22 & \multirow{3}{*}{\shortstack[l]{Intégration\\ boîte mail }} 
+   & En tant que modérateur je veux recevoir et consulter tous les e-mails entrants via l’intégration Gmail. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+23 &   & En tant que modérateur je veux supprimer un ou plusieurs e-mails afin d’assurer l’hygiène de la boîte. & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+24 &   & En tant que modérateur je veux envoyer un e-mail (réponse ou nouveau) afin de communiquer avec les parties prenantes. & Haute & 5 \\
+\hline
+
+% --- Aide et guide in-app ---
+25 & \multirow{4}{*}{\shortstack[l]{Aide et\\ guide in-app}} 
+   & En tant qu’modérateur je veux accéder au guide in-app depuis le tableau de bord principal. & Moyenne & 2 \\
+\cline{1-1}\cline{3-5}
+26 &   & En tant qu’modérateur je veux consulter des tutoriels pas-à-pas pour les fonctionnalités clés (réclamations, promotions, etc.). & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+27 &   & En tant qu’modérateur je veux recevoir des info-bulles contextuelles (tooltips) lors de l’utilisation. & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+28 &   & En tant qu’modérateur je veux marquer des sections du guide comme lues afin de suivre ma progression. & Basse & 2 \\
+\hline
+
+\end{longtable}
+
+\subsection{Le diagramme de cas d’utilisation}
+\noindent Le diagramme de cas d’utilisation du notre deuxième Sprint est présenté dans la \textbf{Figure 4.1}
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{images/us2 (1).png}
+    \caption{Diagramme de cas d’utilisation du sprint 2}
+\end{figure}
+
+
+\section{La conception}
+Dans la section suivante, nous allons présenter la conception du deuxième sprint.
+\subsection{Diagramme de classes}
+La \textbf{Figure 4.2} illustre le diagramme de classes du deuxième  sprint : \\ 
+Chaque couleur représente un sprint 
+\begin{figure}[H]
+   \raggedright
+  \fcolorbox[HTML]{0050EF}{0050EF}{\textcolor{black}{Sprint 1}}
+   \vskip  5pt
+   \fcolorbox[HTML]{A20025}{A20025}{\textcolor{black}{Sprint 2}}
+
+\end{figure}
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.35]{images/class2 (2).png}
+    \caption{Diagramme de classes du deuxième sprint}
+\end{figure}
+\subsection{Diagramme de séquence du cas « s’authentifier »}
+Le diagramme de séquence Publier story est affiché dans la figure suivante :
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/post.png}
+    \caption{Diagramme de séquence du cas « Publier story»}
+\end{figure}
+\subsection{Amazon S3: Architecture et flux de données}
+Amazon S3 est un service de stockage objet dans le cloud qui permet de conserver des fichiers avec une haute disponibilité et sécurité. Comme illustré dans la figure , l’utilisateur envoie ses données via des appels API ou le SDK AWS vers un bucket S3, qui stocke les objets (fichiers et métadonnées). Le service propose des fonctionnalités clés comme la gestion des versions, l’encryption, les règles de cycle de vie (par exemple, l’archivage vers Glacier) et les notifications d’événements (triggers vers Lambda, SNS, SQS). La sécurité est assurée par les politiques IAM, les politiques de bucket et les ACLs. Enfin, S3 s’intègre facilement avec d’autres services AWS comme CloudFront pour la diffusion de contenu et Athena pour analyser les données directement.
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{images/s3.png}
+    \caption{Amazon S3: Architecture et flux de données}
+\end{figure}
+
+\subsection{Diagramme de séquence du cas « Assigner un livreur »}
+Le diagramme de séquence Assigner un livreur est affiché dans la figure suivante :
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4,angle=90]{images/assign.png}
+    \caption{Diagramme de séquence du cas « Assigner un livreur»}
+\end{figure}
+
+\section{Réalisation}
+\section{La Revue du Sprint}
+Au cours de ce sprint, nous avons finalisé l’ensemble des user stories prévues. Nous avons ensuite présenté notre avancement au Product Owner, qui a procédé aux tests des différentes fonctionnalités développées.
+\section{Conclusion}
+Tout au long de ce chapitre, nous avons détaillé les user stories développées lors du sprint 2, ainsi que leur conception et leur implémentation à travers différents diagrammes. Dans le chapitre suivant, nous poursuivrons avec la présentation des mêmes étapes appliquées au sprint 3.

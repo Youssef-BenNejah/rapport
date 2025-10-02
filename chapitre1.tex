@@ -1,0 +1,76 @@
+\chapter{Présentation du Cadre du projet}{\fontfamily{lmss}\selectfont}
+
+\section{Présentation de la société}
+BRAMASquare est une entreprise spécialisée dans le développement digital et la transformation
+numérique, basée à Tunis El
+Aouina. L’entreprise accompagne ses clients dans la création de solutions digitales innovantes
+et performantes, allant de la conception graphique à la mise en production de projets web et
+mobiles.
+Elle se distingue par son approche centrée sur le client, avec un engagement de réactivité et
+de disponibilité afin de répondre efficacement aux besoins dans un environnement technologique
+en constante évolution.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[scale=1]{images/brama.png}
+    \caption{Logo BramaSquare}
+\end{figure}
+\section{La présentation du domaine métier}
+Le projet Legy évolue dans le domaine de la food-tech, un secteur en pleine expansion qui combine restauration, logistique et technologies numériques afin d’améliorer l’expérience culinaire. À Dakar, ce marché connaît un fort potentiel grâce à l’adoption massive des smartphones, à l’essor des services de paiement mobile et à la richesse gastronomique locale. Dans ce contexte, Legy se positionne comme une plateforme culinaire intelligente et immersive, offrant à la fois un service de commande de repas personnalisé, un réseau social gastronomique, des recommandations basées sur l’intelligence artificielle et une expérience en réalité augmentée pour visualiser les plats et visiter virtuellement les restaurants. En intégrant innovation technologique et valorisation des acteurs locaux, Legy ambitionne de transformer durablement la manière dont les consommateurs dakarois découvrent, commandent et partagent leurs expériences culinaires.
+
+\subsection{L’étude de l’existant}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[scale=0.4]{images/dfd_logo.png}
+    \caption{Logo Dakar Food Delivery}
+\end{figure}
+Dakar Food Delivery adopte un modèle économique classique des plateformes de livraison de repas, reposant principalement sur les commissions prélevées sur les transactions et les frais de livraison. Les restaurants partenaires versent une commission variable, généralement comprise entre 15~\% et 30~\% du montant de chaque commande selon le volume de ventes et les accords négociés, tandis que les clients s’acquittent de frais de livraison moyens allant de 500 à 1\,500~FCFA en fonction de la distance. Les paiements sont facilités par l’intégration de solutions locales comme Orange Money et Wave, permettant des transactions en temps réel avec vérification automatisée des numéros de téléphone et des codes PIN pour réduire les risques de fraude. Cependant, l’absence d’outils d’optimisation avancés, tels que l’analyse prédictive des coûts logistiques ou la gestion dynamique des promotions, limite la rentabilité à long terme : les réductions ponctuelles (10--20~\%) sont gérées manuellement, sans ciblage intelligent des clients à fort potentiel de fidélisation. Côté modération, la plateforme s’appuie sur un dispositif basique centré sur la validation des commandes et la gestion des réclamations, où une petite équipe traite les signalements de fraudes (commandes fictives, retards supérieurs à 30 minutes, plaintes sur la qualité des plats) via un tableau de bord en temps réel. Les avis clients, composés de notes sur 5 étoiles et de commentaires textuels, sont modérés a posteriori afin d’éliminer les contenus abusifs, sans recours à des analyses sémantiques avancées pour détecter les tendances ou comportements récurrents. De même, l’évaluation des livreurs repose sur les feedbacks clients avec d’éventuelles pénalités manuelles (par exemple suspension après plusieurs retards), sans monitoring géographique sophistiqué pour le suivi des zones ou des plages de travail.
+
+
+\subsection{Critique de l’existant }
+Dakar Food Delivery, bien qu’offrant une accessibilité locale appréciable et facilitant la commande et la livraison de repas, présente plusieurs limites structurelles qui restreignent sa rentabilité et sa scalabilité. Son modèle économique repose sur des commissions prélevées sur les restaurants partenaires et des frais de livraison facturés aux clients, qui peuvent représenter une charge importante pour les petits établissements. L’absence d’outils d’optimisation des coûts et de gestion dynamique des promotions limite les marges et génère parfois des pertes, tandis que les paiements locaux, bien que sécurisés via Orange Money ou Wave, restent basiques et exposent la plateforme à des risques de fraude. Sur le plan de la modération, la plateforme s’appuie sur une petite équipe chargée de traiter les réclamations, les fraudes et les retards, mais ce dispositif réactif est limité face aux volumes croissants. Les avis clients sont modérés a posteriori sans analyse avancée, permettant la prolifération de faux contenus, et l’évaluation des livreurs repose sur des pénalités manuelles sans suivi géographique ou analyse des performances, ce qui réduit la capacité à améliorer l’organisation des livraisons. Dans l’ensemble, malgré son utilité sur le marché local, Dakar Food Delivery reste une plateforme peu optimisée, avec des marges fragiles et un dispositif de modération limité pour garantir une qualité de service constante et la confiance des utilisateurs.
+\subsection{la solution proposée}
+Leggy est une plateforme de livraison de repas pensée pour le marché dakarois, offrant une interface simple et intuitive, un catalogue varié de restaurants et de plats, ainsi qu’un suivi de commande précis pour garantir transparence, rapidité et fiabilité du service. Elle combine une gestion financière optimisée et une modération proactive et automatisée : le rôle de "Modérateur" utilise l’intelligence artificielle pour détecter en temps réel fraudes, abus et contenus inappropriés, gérer les réclamations clients, superviser les interactions, recevoir des alertes sur les anomalies des livreurs, analyser les avis clients, contrôler les accès et suivre les performances des livreurs avec des dashboards géographiques. Le rôle de "Financier" centralise et optimise les flux monétaires, planifie les paiements aux livreurs et restaurants, calcule automatiquement les coûts et marges, ajuste dynamiquement les promotions, suit les financements des partenaires, contrôle les commissions par produit et génère des bilans filtrables, permettant de prévenir les fraudes et d’assurer des rapports transparents. Ces fonctionnalités combinées permettent d’optimiser les promotions, de cibler les clients fidèles, de garantir la rentabilité et la stabilité économique, tout en renforçant la sécurité, la satisfaction utilisateur et l’efficacité opérationnelle.
+
+\subsection{La présentation du Scrum}
+
+
+Scrum n’est pas une méthode mais un \textit{framework} (cadre de travail) conçu pour répondre à des problèmes complexes et changeants, tout en permettant de livrer de manière régulière et créative des produits de grande valeur. Il repose sur trois piliers fondamentaux :
+\begin{itemize}
+    \item la \textbf{transparence}, qui consiste à rendre visibles les aspects importants du projet afin de favoriser l’honnêteté et la responsabilité collective.
+    \item l’\textbf{inspection}, qui permet d’analyser régulièrement les artefacts et l’avancement du travail par rapport aux objectifs fixés .
+    \item l’\textbf{adaptation}, qui consiste à ajuster le processus et les pratiques face aux changements.
+
+\end{itemize}
+    
+Scrum est structuré autour du \textbf{canvas 3-5-3}, composé de trois rôles, cinq événements et trois artefacts.  
+\begin{itemize}
+    \item \textbf{Les 3 rôles} : le \textit{Scrum Master} (garant du respect du cadre Scrum), le \textit{Product Owner} (responsable de la vision produit et de ce qu’il faut développer) et l’\textit{équipe de développement} (chargée de la réalisation et de la qualité du produit). Les équipes Scrum sont auto-organisées et pluridisciplinaires, ce qui favorise créativité, flexibilité et productivité.
+    \item \textbf{Les 5 événements} : la revue du backlog (vision produit), la planification du sprint (définition de l’objectif du sprint), le \textit{daily stand-up} (synchronisation quotidienne), la revue du sprint (recueil des retours clients) et la rétrospective de sprint (amélioration continue). Tous ces événements sont \textit{time-boxés} afin de limiter leur durée et d’assurer la régularité.
+    \item \textbf{Les 3 artefacts} : le \textit{product backlog} (liste ordonnée des besoins), le \textit{sprint backlog} (fonctionnalités prévues pour un sprint) et l’\textit{incrément} (ensemble des fonctionnalités terminées apportant de la valeur).
+\end{itemize}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{images/scrum-framework.jpg}
+    \caption{Le canvas Scrum 3-5-3}
+\end{figure}
+\subsection{Les rôles Scrum}
+Dans le cas de notre projet, nous présentons l’équipe de travail selon les rôles Scrum dans le tableau suivant :
+
+\begin{table}[H]
+\centering
+\caption{L'équipe de travail selon le Framework Scrum}
+\renewcommand{\arraystretch}{1.3} % augmente l'espacement vertical
+\setlength{\tabcolsep}{12pt}      % augmente l'espacement horizontal
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Rôle} & \textbf{Description} \\ \hline
+Product Owner    & AYMEN ELLOUZE \\ \hline
+Scrum Master     &  SAMAR AFFES\\ \hline
+Development Team &  MOHAMED YASSINE ATTIA\\ \hline
+\end{tabular}
+\end{table}
+\section{Conclusion}
+En conclusion, ce chapitre a permis de présenter l’organisme d’accueil, 
+l’analyse de l’existant avec ses limites, et la méthodologie Scrum adoptée 
+pour le projet . Le chapitre suivant détaillera les missions et le travail 
+réalisés durant le stage.

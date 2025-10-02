@@ -1,0 +1,142 @@
+\chapter{Sprint 1}{\fontfamily{lmss}\selectfont}
+Ce chapitre décrit le déroulement du premier sprint, en détaillant les phases d’analyse, de conception et de mise en œuvre, aboutissant à un incrément prêt à être livré.
+\section{La spécification fonctionnelle}
+Cette section est dédiée à la présentation de notre backlog du sprint, accompagné du diagramme des cas d’utilisation, afin de clarifier les fonctionnalités développées.
+\subsection{Le Backlog du sprint }
+Le backlog de produit du sprint 2 va englober les User stories définis dans le tableau
+suivant :
+
+{\setlength{\tabcolsep}{4pt} % rétrécit l'espace interne des cellules
+\renewcommand{\arraystretch}{1.15} % un peu plus d'interligne dans les lignes
+\small
+\begin{longtable}{|p{0.06\textwidth}|p{0.20\textwidth}|p{0.42\textwidth}|p{0.10\textwidth}|p{0.15\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Feature} & \textbf{User Story} & \textbf{Priorité} & \textbf{Complexité} \\
+\hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Feature} & \textbf{User Story} & \textbf{Priorité} & \textbf{Complexité} \\
+\hline
+\endhead
+
+
+% --- Gestion des utilisateurs ---
+1 & \multirow{3}{*}{\shortstack[l]{Gestion des \\ utilisateurs}} 
+  & En tant qu’utilisateur je veux m’inscrire afin de créer un compte. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+2 &   & En tant qu’utilisateur je veux me connecter afin d’accéder à mon espace personnel. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+3 &   & En tant qu’utilisateur je veux recevoir un mail d’activation afin de valider mon compte. & Moyenne & 3 \\
+\hline
+
+% --- Gestion des clients/livreurs/restaurants ---
+4 & \multirow{2}{*}{\shortstack[l]{Gestion des \\ comptes clients,\\ livreurs et\\ restaurants}}
+  & En tant que modérateur je veux activer ou suspendre les comptes clients, livreurs et restaurants afin d’assurer la conformité. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+5 &   & En tant que modérateur je veux superviser les livreurs afin de suivre l’activité et la qualité de service. & Haute & 8 \\
+\hline
+
+% --- Gestion des zones et shifts ---
+6 & \multirow{4}{*}{\shortstack[l]{Gestion des\\ zones et shifts}}
+  & En tant que modérateur je veux ajouter une zone de livraison afin d’étendre la couverture. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+7 &   & En tant que modérateur je veux modifier ou supprimer une zone existante afin de garder des périmètres à jour. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+8 &   & En tant que modérateur je veux affecter manuellement un livreur ou un restaurant à une zone si nécessaire. & Moyenne & 5 \\
+\cline{1-1}\cline{3-5}
+9 &   & En tant que modérateur je veux accepter ou rejeter un shift proposé afin de garantir la disponibilité opérationnelle. & Moyenne & 3 \\
+\hline
+
+% --- Gestion des restaurants (modérateur) ---
+10 & \multirow{4}{*}{\shortstack[l]{Gestion des\\ restaurants }} 
+   & En tant que modérateur je veux consulter tous les produits des restaurants afin de vérifier la conformité. & Moyenne & 3 \\
+\cline{1-1}\cline{3-5}
+11 &   & En tant que modérateur je veux valider et approuver les restaurants afin d’autoriser leur mise en ligne. & Haute & 5 \\
+\cline{1-1}\cline{3-5}
+12 &   & En tant que modérateur je veux consulter les détails de performance d’un restaurant afin d’identifier des actions d’amélioration. & Moyenne & 8 \\
+\cline{1-1}\cline{3-5}
+13 &   & En tant que modérateur je veux consulter les promotions des restaurants afin d’en contrôler la pertinence. & Moyenne & 3 \\
+\hline
+
+\end{longtable}
+
+\subsection{Le diagramme de cas d’utilisation}
+\noindent Le diagramme de cas d’utilisation du notre premier Sprint est présenté dans la \textbf{Figure 3.1}
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/us1 (1).png}
+    \caption{Diagramme de cas d’utilisation du sprint 1}
+\end{figure}
+
+\section{La conception}
+Dans la section suivante, nous allons présenter la conception du premier sprint.
+\subsection{Diagramme de classes}
+La \textbf{Figure 3.2} illustre le diagramme de classes du premier sprint :
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.35]{images/class1 (3).png}
+    \caption{Diagramme de classes du premier sprint}
+\end{figure}
+\subsection{Diagramme de séquence du cas « s’authentifier »}
+Le diagramme de séquence d’authentification est affiché dans la figure suivante :
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/seq1.png}
+    \caption{Diagramme de séquence du cas « s’authentifier»}
+\end{figure}
+
+\subsection{Diagramme de séquence du cas « Ajouter un plat »}
+Le diagramme de séquence d'ajout d'un plat est affiché dans la figure suivante :
+ \begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5,angle=90]{images/addproductSEQ.png}
+    \caption{Diagramme de séquence du cas «  Ajouter un plat»}
+\end{figure}
+\section{La réalisation}
+Dans cette rubrique nous allons présenter quelques interfaces réalisées lors ce premier sprint.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.2]{images/1.jpg}
+        \caption{Diagramme de classes du premier sprint}
+    \end{minipage} \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.2]{images/2.jpg}
+        \caption {Interfaces d'authentification et oublier mot de passe}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.2]{images/3.jpg}
+        \caption{Diagramme de classes du premier sprint}
+    \end{minipage} \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.2]{images/4.jpg}
+        \caption{Interface de mettre à jour le profil du restaurant}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.2]{images/5.jpg}
+        \caption{Diagramme de classes du premier sprint}
+    \end{minipage} \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[scale=0.2]{images/6.jpg}
+        \caption{Interface d'ajout produit et notification commande}
+    \end{minipage}
+\end{figure}
+\section{La Revue du Sprint}
+Au cours de ce sprint, nous avons finalisé l’ensemble des user stories prévues. Nous avons ensuite présenté notre avancement au Product Owner, qui a procédé aux tests des différentes fonctionnalités développées.
+\section{Conclusion}
+Tout au long de ce chapitre, nous avons détaillé les user stories développées lors du sprint 1, ainsi que leur conception et leur implémentation à travers différents diagrammes. Dans le chapitre suivant, nous poursuivrons avec la présentation des mêmes étapes appliquées au sprint 2.
